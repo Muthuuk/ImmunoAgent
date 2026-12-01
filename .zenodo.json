@@ -1,0 +1,30 @@
+{
+  "title": "ImmunoAgent: AI agent for clinical immunology decision support (ABH 2027 research prototype)",
+  "description": "ImmunoAgent is an AI agent that helps GPs and specialists spot possible immunodeficiency earlier, interpret immunoglobulin and ANA results, check that safety tests are done before biologic or DMARD treatment, monitor blood tests against BSR thresholds, and draft structured referral letters. A research tool prepares peptides for the free IEDB epitope tools. Research prototype accompanying an ABH 2027 conference paper. Not a medical device.",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Ramachandran, Muthu",
+      "affiliation": "Forti5 Technologies Ltd; CAIDS, University of South Africa (UNISA)",
+      "orcid": "0000-0002-5303-3100"
+    }
+  ],
+  "keywords": [
+    "clinical immunology",
+    "primary immunodeficiency",
+    "ANA",
+    "DMARD monitoring",
+    "AI agent",
+    "explainable AI",
+    "ABH 2027"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Muthuuk/immunoagent",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}

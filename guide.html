@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ImmunoAgent - User guide</title><link rel="stylesheet" href="css/style.css">
+<style>:root{--brand:#4A2C6F;--brand-2:#2A9D8F;}</style></head>
+<body>
+<header class="top"><div><h1>🛡️ ImmunoAgent - User guide</h1><p>AI agent for clinical immunology decision support</p></div>
+<nav class="top-actions"><a class="btn3d gold" href="index.html">Open the app</a><a class="btn3d light" href="feedback.html">Give feedback</a></nav></header>
+<div class="page">
+<div class="banner"><b>Please read:</b> ImmunoAgent is a research prototype for evaluation only. It is not a medical device, does not diagnose, and must not be used for real care decisions. Local laboratory ranges and shared-care protocols always take priority.</div>
+
+<h2>1. What the app does</h2>
+<p>ImmunoAgent is an AI agent that helps GPs and specialists spot possible immunodeficiency earlier, interpret immunoglobulin and ANA results, check that safety tests are done before biologic or DMARD treatment, monitor blood tests against BSR thresholds, and draft structured referral letters. A research tool prepares peptides for the free IEDB epitope tools.</p>
+<p><b>Who it is for:</b> GPs, immunology and rheumatology teams, specialist nurses and pharmacists running shared-care monitoring, laboratory staff and immunology researchers.</p>
+
+<h2>2. Quick start (five minutes)</h2>
+<div class="step"><div class="n">1</div><div>Open the app (index.html, or the GitHub Pages / Render link you were sent).</div></div><div class="step"><div class="n">2</div><div>Press <b>▶ Guided tour</b>. Two example patients (Mr Jones and Ms Ahmed) show every tool in eight steps.</div></div><div class="step"><div class="n">3</div><div>Try <b>Immunodeficiency check</b> and <b>Immunoglobulins</b> with made-up values.</div></div><div class="step"><div class="n">4</div><div>Open <b>Referral letter</b> to see how results are pulled together.</div></div><div class="step"><div class="n">5</div><div>Press <b>Give feedback</b> and complete the form (about 8 minutes).</div></div>
+
+<h2>3. The tools, one by one</h2>
+<p>Each tool is a large 3D button at the top of the screen. Press it and the tool opens underneath. The <b>Agent trace</b> panel on the right shows each step the agent takes, so you can see how it reached its answer:</p>
+<ul><li><b>Perceive</b> - what information the agent read</li><li><b>Plan</b> - what it decided to do next</li><li><b>Act</b> - what it calculated or looked up</li><li><b>Check</b> - the safety rules it applied</li><li><b>Explain</b> - the reasons it gives you</li></ul>
+<h3>🛡️ Immunodeficiency check</h3><p>The Jeffrey Modell Foundation warning signs (adult or child) plus an explainable risk model. Two or more warning signs, or a risk of 20% or more, triggers advice to check immunoglobulins and discuss with immunology.</p><p><b>Example:</b> Mr Jones: three warning signs and low IgG give a risk of about 48%.</p><h3>🧪 Immunoglobulins</h3><p>Interprets IgG, IgA and IgM against adult ranges and suggests causes to look for.</p><p><b>Example:</b> IgG 4.1 g/L is low: repeat, look for secondary causes and discuss with immunology.</p><h3>🔬 ANA helper</h3><p>Explains the ANA pattern (ICAP code) and titre, lists likely antibodies and next tests, and grades the level of concern using symptoms and other results.</p><p><b>Example:</b> ANA 1:640 homogeneous with anti-dsDNA and low C3 gives 'High concern' and suggests rheumatology referral.</p><h3>✅ Before treatment</h3><p>A safety gate that blocks 'ready to start' until TB, hepatitis B and C, HIV, baseline bloods and pregnancy checks are recorded.</p><p><b>Example:</b> Missing TB and hepatitis B checks: 'Not ready'.</p><h3>🩸 Drug monitoring</h3><p>Checks blood results against BSR 2017 thresholds and looks for three falling results in a row. Fever with very low neutrophils triggers an emergency warning.</p><p><b>Example:</b> Neutrophils 1.5 (below 1.6) and MCV 107 (above 105): withhold and discuss.</p><h3>✉️ Referral letter</h3><p>Builds a numbered referral summary from all results, for the clinician to check and edit.</p><p><b>Example:</b> Lists the risk score, immunoglobulin result and suggested tests.</p><h3>🧬 Research data</h3><p>Splits a protein sequence into 9-amino-acid peptides for IEDB prediction tools, with links to IEDB and ImmPort.</p><p><b>Example:</b> A 100-amino-acid sequence gives 92 peptides.</p><h3>💷 ROI calculator</h3><p>Costs, savings, payback and three-year ROI.</p><p><b>Example:</b> With the example numbers: 90% ROI, payback about 16 months after go-live.</p>
+
+<h2>4. The Guided tour</h2>
+<p>Press <b>▶ Guided tour</b> at the top of the app. It runs example people through every tool, one step at a time, so you can see the full potential of the app without typing anything. Use <b>Next</b> and <b>Back</b> to move through it, and <b>Finish and give feedback</b> at the end.</p>
+
+<h2>5. Reading the results</h2>
+<p>Results use traffic-light colours: <span class="pill green">green</span> means routine, <span class="pill amber">amber</span> means action is suggested, and <span class="pill red">red</span> means urgent attention. Explanation bars show how much each piece of information moved the result: red bars push the score up and green bars push it down.</p>
+
+<h2>6. Safety and limits</h2>
+<ul><li>The agent suggests tests and referral routes; it never makes a diagnosis. A clinician signs off every report.</li><li>Reference ranges are for adults; children need age-specific ranges.</li><li>The risk-model weights are illustrative and must be fitted and validated on local data.</li><li>Monitoring rules follow the BSR 2017 guideline; local shared-care protocols take priority.</li><li>The research tool does not predict epitopes; it prepares inputs for validated external tools.</li></ul>
+
+<h2>7. Privacy</h2>
+<p>Everything runs inside your web browser. The prototype has no database and sends no data to any server. When you close the page, the data is gone unless you exported a report. Do not enter real patient names or NHS numbers during evaluation.</p>
+
+<h2>8. Exporting a report</h2>
+<p>Press <b>Export report</b> to download an HTML summary of everything you ran. Open it in a browser and use <i>Print → Save as PDF</i> if you need a PDF. The report has a space for a clinician's signature, because a person always makes the final decision.</p>
+
+<h2>9. Running and hosting the app</h2>
+<p><b>On your own computer:</b> download the repository and open <code>index.html</code> in Chrome, Edge, Firefox or Safari. No installation is needed.</p>
+<p><b>Source code:</b> <a href="https://github.com/Muthuuk/immunoagent">github.com/Muthuuk/immunoagent</a>. To cite the software, use the DOI shown on the repository page (archived on Zenodo).</p>
+<p><b>On GitHub Pages:</b> in the repository go to <i>Settings → Pages</i>, choose <i>Deploy from a branch</i>, pick <code>main</code> and the root folder, then save. The app appears at <code>https://muthuuk.github.io/immunoagent/</code>.</p>
+<p><b>On Render.com:</b> create a new <i>Blueprint</i> and point it at the repository. The included <code>render.yaml</code> sets up a free static site.</p>
+<p><b>Model training (Python / Google Colab):</b> <a href="https://colab.research.google.com/github/Muthuuk/immunoagent/blob/main/notebooks/ImmunoAgent_Colab.ipynb" target="_blank" rel="noopener">open the notebook in Google Colab</a> (free, runs in your browser), or run <code>python model/train_model.py</code> on your own computer. It shows how the model weights are fitted and checked.</p>
+
+<h2>10. Giving feedback</h2>
+<p>Press <b>Give feedback</b>. If your organisation has set up the Microsoft Form, it opens in a new tab; otherwise the built-in feedback page opens. The questions are the same in both. Your feedback is used to improve the app and is reported, without names, in the ABH 2027 study.</p>
+
+<h2>11. Frequently asked questions</h2>
+<h3>Why does low IgG change the immunodeficiency risk?</h3><p>When you interpret immunoglobulins first, a low IgG is passed to the risk model, just as a clinician would combine the two.</p><h3>Can I change the thresholds?</h3><p>Yes: they are listed at the top of js/model.js so a local team can match its own protocol.</p><h3>Is any data sent away?</h3><p>No. The links to IEDB and ImmPort only open those websites.</p>
+<p class="hint">Version 1.0.0 · Licence: MIT · Contact: muthu.ramachandran@forti5.tech</p>
+</div></body></html>
