@@ -5,7 +5,8 @@ version: 1.0.0
 date-released: 2026-12-01
 license: MIT
 repository-code: "https://github.com/Muthuuk/immunoagent"
-url: "https://muthuuk.github.io/immunoagent/"
+url: "https://immunoagent.onrender.com"
+doi: 10.5281/zenodo.24733385
 authors:
   - family-names: Ramachandran
     given-names: Muthu
