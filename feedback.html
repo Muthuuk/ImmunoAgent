@@ -44,4 +44,16 @@
   });
 })();
 </script>
+<!-- Anonymous usage counting with GoatCounter (goatcounter.com): page visits and button clicks for this app,
+     with no cookies and no personal data. Visits are counted as "immunoagent/home" and clicks as "immunoagent/click/<button label>". -->
+<script>
+  window.goatcounter = { path: function (p) { return "immunoagent" + (p === "/" || p === "/index.html" ? "/home" : p); } };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button, a");
+    if (!b || !window.goatcounter || !window.goatcounter.count) return;
+    var t = (b.innerText || b.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 60);
+    if (t) window.goatcounter.count({ path: "immunoagent/click/" + t, title: t, event: true });
+  });
+</script>
+<script data-goatcounter="https://muthu-ai-apps.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
