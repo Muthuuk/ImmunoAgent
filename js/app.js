@@ -218,9 +218,23 @@
     { module: "dmard", title: "Blood-test monitoring", text: "On methotrexate, neutrophils have fallen three times in a row to 1.5 and MCV is 107. The agent flags both and says to withhold and discuss.",
       action: () => { $("#dm_wbc").value = 5.3; $("#dm_neut").value = 1.5; $("#dm_plt").value = 240; $("#dm_alt").value = 35; $("#dm_mcv").value = 107; $("#dm_egfr").value = 85; $("#dm_prev").checked = true; runDMARD(); } },
     { module: "letter", title: "Referral letter", text: "All the results are pulled into a structured referral letter that the clinician checks and edits." },
+    { module: "blood", title: "My blood test results", text: "Upload a PDF or photo of a blood test report, or type the numbers. Everything stays on this device. In this made-up example the white cells, neutrophils, lymphocytes and IgG are low, and each result is explained in plain English with what to do next.",
+      action: () => { if (bloodUI) bloodUI.example(); } },
     { module: "roi", title: "Return on investment", text: "Press 'Calculate ROI'. With the example numbers the ROI is about 90% over three years, paying back about 16 months after go-live.",
       action: () => $("#roiRun").click() },
   ];
+
+
+  /* ---------- My blood test results (shared reader in js/bloodtests.js; everything stays in the browser) ---------- */
+  let bloodUI = null;
+  function renderBlood(p) {
+    const card = h("div", { class: "card" });
+    const root = document.createElement("div");
+    root.style.setProperty("--bt-accent", "#B03A2E");
+    card.append(root);
+    p.append(card);
+    bloodUI = window.BloodTests.mount(root, { app: "immunoagent", onTrace: (step, text, kind) => Core.trace(step, text, kind) });
+  }
 
   Core.init({
     modules: [
@@ -231,6 +245,7 @@
       { id: "dmard", icon: "🩸", label: "Drug monitoring", desc: "BSR thresholds", render: renderDMARD, color: "#B9770E" },
       { id: "letter", icon: "✉️", label: "Referral letter", desc: "Structured summary", render: renderLetter, color: "#34495E" },
       { id: "research", icon: "🧬", label: "Research data", desc: "IEDB peptides", render: renderResearch, color: "#5D6D7E" },
+      { id: "blood", icon: "🩸", label: "My blood test results", desc: "Upload or type, explained simply", render: renderBlood, color: "#B03A2E" },
       { id: "roi", icon: "💷", label: "ROI calculator", desc: "Costs and savings", render: renderROI, color: "#E76F51" },
     ],
     tour,
