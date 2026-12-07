@@ -53,7 +53,7 @@ assert.strictEqual(x.status, "ok");
 x = BT.explain("hb", { value: 125 }, {});                       // fine for a woman, low for a man -> flagged gently
 assert.strictEqual(x.status, "slight");
 x = BT.explain("hb", { value: 62 }, P);
-assert.strictEqual(x.status, "urgent"); assert.ok(/today/.test(x.todo));
+assert.strictEqual(x.status, "urgent"); assert.ok(/today/.test(x.todo)); assert.strictEqual(x.old, false);
 x = BT.explain("k", { value: 6.4 }, {});
 assert.strictEqual(x.status, "urgent"); assert.ok(/999/.test(x.meaning + x.todo));
 x = BT.explain("k", { value: 5.4 }, {});
@@ -63,7 +63,7 @@ assert.strictEqual(x.status, "ok"); assert.ok(x.rangeText.startsWith("below 5"))
 x = BT.explain("crp", { value: 140 }, {});
 assert.strictEqual(x.status, "urgent");
 x = BT.explain("neut", { value: 0.3 }, {});
-assert.strictEqual(x.status, "urgent"); assert.ok(/38C/.test(x.meaning));
+assert.strictEqual(x.status, "urgent"); assert.ok(/38C/.test(x.todo));
 
 assert.strictEqual(BT.explain("ferritin", { value: 8, labRange: [15, 150] }, {}).status, "out", "8 is about half of 15: clearly low");
 assert.strictEqual(BT.explain("mcv", { value: 74 }, {}).status, "slight");
@@ -120,3 +120,48 @@ Object.entries(BT.TESTS).forEach(([id, t]) => {
   if (t.all || t.m) assert.ok(t.high, id + " high words");
 });
 console.log("Blood tests: all tests passed");
+
+// 11. NHS App layout: the date comes before the result, and the same test can appear twice under different names
+const nhsApp = `Alkaline phosphatase (ALP) in Serum 21 Oct 2026 73
+U/L in range
+C-reactive protein (CRP) [Mass/volume] in Serum 21 Oct 2026 126
+mg/L out of range
+Haemoglobin (g/L) 21 Oct 2026 71
+g/L out of range
+Mean corpuscular haemoglobin concentration (MCHC) 21 Oct 2026 322
+Mean corpuscular haemoglobin (MCH) 21 Oct 2026 20.2
+Haematocrit (Hct L/L) 21 Oct 2026 0.222
+White blood cell (WBC) count 21 Oct 2026 15.12
+10*9/L +1.3 increase in range
+CRP 14 Feb 2026 32
+mg/L -82 decrease out of range
+Alanine Transaminase 20 Jul 2025 15
+Albumin 20 Jul 2025 37
+Alkaline Phosphatase 20 Jul 2025 111`;
+r = BT.parse(nhsApp, null);
+assert.strictEqual(r.hb.value, 71, "the day of the month (21) is not the result");
+assert.strictEqual(r.crp.value, 126, "newest CRP is used");
+assert.strictEqual(r.crp.dateLabel, "21 Oct 2026");
+assert.deepStrictEqual(r.crp.others, [{ value: 32, date: "14 Feb 2026" }], "older CRP is kept to show");
+assert.strictEqual(r.alp.value, 73, "21 Oct 2026 is newer than 20 Jul 2025");
+assert.strictEqual(r.mch.value, 20.2, "MCHC is not MCH");
+assert.strictEqual(r.hct.value, 0.222);
+assert.strictEqual(r.wbc.value, 15.12);
+assert.strictEqual(r.alt.value, 15); assert.strictEqual(r.albumin.value, 37);
+x = BT.explain("crp", r.crp, {});
+assert.ok(x.valueText.includes("21 Oct 2026") && x.earlier.includes("32") && x.earlier.includes("14 Feb 2026"));
+// UK numeric dates are day/month/year
+r = BT.parse("CRP 03/02/2026 40\nCRP 01/12/2026 12", null);
+assert.strictEqual(r.crp.value, 12, "1 December is newer than 3 February");
+// Photo-reading slips in dates: missing spaces, zero for the letter O
+r = BT.parse("Haemoglobin (g/L) 210ct2026 71\nHaematocrit (Hct L/L) 21 0ct2026 0.222\nFerritin in Serum or Plasma 21 oct 2026 28.3", null);
+assert.strictEqual(r.hb.value, 71); assert.strictEqual(r.hb.dateLabel, "21 Oct 2026");
+assert.strictEqual(r.hct.value, 0.222); assert.strictEqual(r.ferritin.dateLabel, "21 Oct 2026");
+// An urgent result from weeks ago says how old it is instead of "get advice today"
+x = BT.explain("crp", { value: 126, dateLabel: "21 Oct 2026" }, { today: "2026-12-07" });
+assert.strictEqual(x.status, "urgent"); assert.strictEqual(x.old, true);
+assert.ok(/about 7 weeks ago/.test(x.todo) && /already acted/.test(x.todo), x.todo);
+assert.ok(!/Get advice from your GP or NHS 111 today/.test(x.meaning), "urgent words are not repeated in the meaning");
+x = BT.explain("crp", { value: 126, dateLabel: "1 Dec 2026" }, { today: "2026-12-07" });
+assert.strictEqual(x.old, false); assert.ok(/today/.test(x.todo));
+console.log("Blood tests: NHS App layout tests passed");
